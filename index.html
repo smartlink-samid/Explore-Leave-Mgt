@@ -551,6 +551,16 @@ h2{font-size:clamp(19px,1.8vw,27px);letter-spacing:-.02em;line-height:1.3}
 .setup-detail-section .setup-future ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 30px;font-size:clamp(13px,1.15vw,15px);line-height:1.5;margin:0;padding-left:20px}
 .setup-detail-section .setup-future li{padding-left:2px;margin:0}
 @media(max-width:650px){.setup-parameter-grid,.setup-detail-section .setup-future ul{grid-template-columns:1fr}.setup-parameter-grid{gap:14px}.setup-parameter-grid>div{padding:14px}.setup-detail-section .concept-scope-inner{gap:24px}}
+
+/* Penerbitan Hak Cuti */
+.issuance-patterns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin:14px 0 0}
+.issuance-patterns>div{background:#faf8fc;border-radius:6px;padding:14px 18px}
+.issuance-patterns h4{font-size:14px;font-weight:650;margin:0 0 7px;line-height:1.4}
+.issuance-patterns strong{display:block;color:var(--accent);font-size:clamp(23px,2.5vw,32px);font-weight:650;line-height:1.25;letter-spacing:-.025em}
+.issuance-section .issuance-patterns p{margin-top:5px}
+.issuance-section .issuance-rules{font-size:clamp(13px,1.15vw,15px);line-height:1.5;padding-left:20px;margin:9px 0 0;display:grid;gap:4px}
+.issuance-section .issuance-rules li{margin:0}
+@media(max-width:650px){.issuance-patterns{grid-template-columns:1fr;gap:12px}}
 </style>
 </head>
 <body>
@@ -653,8 +663,10 @@ const chapters=[
   "number": "3.2",
   "phase": 2,
   "title": "Penerbitan Hak Cuti",
-  "focus": "Pemberian hak otomatis dan manual.",
-  "content": ""
+  "focus": "Penerbitan saldo cuti tahunan otomatis, ketersediaan cuti khusus, dan migrasi saldo awal.",
+  "content": "<section class=\"story-section concept-scope-section setup-detail-section issuance-section\" aria-label=\"Penerbitan Hak Cuti\">\n  <div class=\"story-inner concept-scope-inner\">\n    <section aria-labelledby=\"issuance-needs\">\n      <h2 id=\"issuance-needs\" class=\"concept-section-label\">A. Kebutuhan Bisnis</h2>\n      <div class=\"concept-needs-grid\">\n        <div class=\"concept-need\">\n          <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 5h18v16H3zM7 3v4M17 3v4M3 10h18M9 15l2 2 4-4\"/></svg>\n          <div><h3>Pemberian Hak Otomatis</h3><p>Karyawan memperoleh hak cuti sesuai kebijakan perusahaan tanpa perlu diberikan satu per satu oleh HR.</p></div>\n        </div>\n        <div class=\"concept-need\">\n          <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"5\" rx=\"8\" ry=\"3\"/><path d=\"M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3\"/></svg>\n          <div><h3>Migrasi Saldo Awal</h3><p>Perusahaan dapat melanjutkan saldo cuti karyawan yang sudah tersedia sebelum menggunakan GroApp.</p></div>\n        </div>\n      </div>\n    </section>\n    <section class=\"concept-scope setup-mvp\" aria-labelledby=\"issuance-mvp\">\n      <h2 id=\"issuance-mvp\" class=\"concept-section-label\">B. MVP</h2>\n      <div class=\"setup-capability\">\n        <h3>1. Penerbitan Saldo Cuti Tahunan</h3>\n        <p>Saldo diterbitkan otomatis sesuai kebijakan perusahaan.</p>\n        <div class=\"issuance-patterns\">\n          <div><h4>Sekaligus</h4><strong>+12 hari</strong><p>Diberikan pada awal periode hak cuti.</p></div>\n          <div><h4>Bertahap</h4><strong>+1 hari/bulan</strong><p>Diberikan setiap bulan sesuai kebijakan.</p></div>\n        </div>\n      </div>\n      <div class=\"setup-capability\">\n        <h3>2. Ketersediaan Cuti Khusus</h3>\n        <p>Seluruh karyawan dapat mengajukan jenis cuti khusus yang berlaku di perusahaan.</p>\n        <ul class=\"issuance-rules\">\n          <li>Tidak memerlukan penerbitan saldo.</li>\n          <li>Tidak ada validasi kelayakan otomatis berdasarkan kondisi pribadi karyawan.</li>\n          <li>Kesesuaian pengajuan dengan ketentuan cuti diperiksa oleh atasan saat persetujuan.</li>\n        </ul>\n      </div>\n      <div class=\"setup-capability\">\n        <h3>3. Migrasi Saldo Awal</h3>\n        <p>Perusahaan dapat memasukkan saldo cuti existing setiap karyawan beserta masa berlakunya.</p>\n      </div>\n    </section>\n    <section class=\"concept-scope setup-future\" aria-labelledby=\"issuance-future\">\n      <h2 id=\"issuance-future\" class=\"concept-section-label\">C. Future Scope</h2>\n      <ul><li>Import saldo awal secara massal.</li><li>Validasi kelayakan cuti khusus secara otomatis.</li></ul>\n    </section>\n  </div>\n</section>",
+  "layout": "story",
+  "partial": false
  },
  {
   "id": "leave-balance",
