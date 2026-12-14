@@ -490,6 +490,22 @@ h2{font-size:clamp(19px,1.8vw,27px);letter-spacing:-.02em;line-height:1.3}
 @media(max-width:850px){.lifecycle-section{padding-inline:6vw}.story .lifecycle-note{text-align:left}}
 @media(max-width:650px){.lifecycle-section{padding:28px 24px 48px;justify-content:flex-start}.lifecycle-svg{min-width:760px}}
 @media print{.lifecycle-svg{min-width:0}.lifecycle-diagram{overflow:visible}.lifecycle-section{padding:20px 0}}
+
+/* Product Concept — Product Direction */
+.roadmap{grid-template-columns:repeat(3,minmax(0,1fr))}
+.direction-section{padding-top:clamp(30px,6vh,76px);padding-bottom:clamp(38px,8vh,96px)}
+.direction-section .direction-inner{display:grid;gap:clamp(32px,6vh,65px);animation:none;opacity:1;transform:none}
+.direction-section h2{font-size:14px;font-weight:650;line-height:1.4;color:var(--accent);margin:0 0 20px}
+.direction-goal p{max-width:100%;font-size:clamp(22px,2.5vw,36px);font-weight:580;line-height:1.42;letter-spacing:-.025em;margin:0;color:var(--ink)}
+.direction-priorities{border-top:1px solid var(--line);padding-top:clamp(26px,4vh,44px)}
+.direction-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(18px,2.1vw,34px)}
+.direction-priority{min-width:0}
+.direction-priority svg{display:block;width:30px;height:30px;fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:15px}
+.direction-priority h3{font-size:clamp(14px,1.25vw,18px);line-height:1.35;font-weight:650;letter-spacing:-.015em;margin:0 0 7px}
+.direction-priority p{font-size:clamp(12px,1.05vw,14px);line-height:1.55;color:var(--muted);margin:0}
+@media(max-width:850px){.direction-section{padding-inline:6vw}.direction-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}}
+@media(max-width:650px){.direction-section{padding:28px 24px 48px;justify-content:flex-start}.direction-section .direction-inner{gap:30px}.direction-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 20px}.direction-goal p{font-size:22px}.roadmap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{.direction-section{padding:24px 0}.direction-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -516,7 +532,7 @@ h2{font-size:clamp(19px,1.8vw,27px);letter-spacing:-.02em;line-height:1.3}
 </div>
 <script>
 "use strict";
-const phases=["Understanding","Mechanism","Modeling","Recommendation"];
+const phases=["Understanding","Mechanism","Product Concept"];
 const chapters=[
  {
   "id": "01",
@@ -567,39 +583,62 @@ const chapters=[
   "partial": false
  },
  {
-  "id": "05",
-  "phase": 1,
-  "title": "Business Rules & Cases",
-  "focus": "Validasi, pembatasan, konflik, pengecualian, dan studi kasus.",
-  "content": ""
- },
- {
-  "id": "06",
+  "id": "product-direction",
+  "number": "3.0",
   "phase": 2,
-  "title": "Entity Mapping",
-  "focus": "Entitas, atribut, hubungan, dan tanggung jawab.",
-  "content": ""
- },
- {
-  "id": "07",
-  "phase": 2,
-  "title": "System Integration",
-  "focus": "Hubungan cuti dengan jadwal kerja, presensi, payroll, dan operasional.",
-  "content": ""
+  "title": "Product Direction",
+  "focus": "Tujuan produk dan prioritas scope MVP.",
+  "content": "<section class=\"story-section direction-section\" aria-label=\"Product Direction\">\n  <div class=\"story-inner direction-inner\">\n    <section class=\"direction-goal\" aria-labelledby=\"direction-goal\">\n      <h2 id=\"direction-goal\">Product Goal</h2>\n      <p>Memudahkan perusahaan mengelola hak dan penggunaan cuti karyawan sesuai regulasi dan kebijakan perusahaan, sekaligus menjaga kelancaran operasional outlet.</p>\n    </section>\n    <section class=\"direction-priorities\" aria-labelledby=\"direction-priorities\">\n      <h2 id=\"direction-priorities\">Product Priorities</h2>\n      <div class=\"direction-grid\">\n        <div class=\"direction-priority\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 22s7-3.6 7-10V5l-7-3-7 3v7c0 6.4 7 10 7 10Z M9 12l2 2 4-4\"/></svg><h3>Pemenuhan Hak Cuti</h3><p>Mengakomodasi hak wajib karyawan.</p></div>\n        <div class=\"direction-priority\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 7h16M4 17h16M8 4v6M16 14v6\"/></svg><h3>Otomatisasi Administrasi</h3><p>Mengurangi pekerjaan manual.</p></div>\n        <div class=\"direction-priority\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z M11 18h2\"/></svg><h3>Employee Self-Service</h3><p>Pengelolaan cuti secara mandiri.</p></div>\n        <div class=\"direction-priority\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 5h18v16H3zM7 3v4M17 3v4M3 10h18M9 15l2 2 4-4\"/></svg><h3>Kontrol Operasional</h3><p>Menjaga ketersediaan karyawan.</p></div>\n        <div class=\"direction-priority\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 5h16M4 12h16M4 19h16M8 3v4M16 10v4M10 17v4\"/></svg><h3>Kesederhanaan Pengaturan</h3><p>Fokus pada kebijakan yang umum.</p></div>\n      </div>\n    </section>\n  </div>\n</section>",
+  "layout": "story",
+  "partial": false
  },
  {
   "id": "08",
-  "phase": 3,
-  "title": "Product Capability",
-  "focus": "Kemampuan yang dibutuhkan sistem pengelolaan cuti.",
+  "number": "3.1",
+  "phase": 2,
+  "title": "Setup Awal",
+  "focus": "Jenis cuti, kebijakan, dan cakupan karyawan.",
   "content": "",
   "deferredContent": "<section class=\"story-section policy-section\" aria-labelledby=\"policy-scope-title\"><div class=\"story-inner\">\n<h2 class=\"story-title\" id=\"policy-scope-title\">Cakupan Kebijakan Cuti<span class=\"policy-dot\">.</span></h2>\n<div class=\"scope-models\"><div class=\"scope-model\"><h3>Kebijakan Seragam</h3><div class=\"scope-diagram uniform\"><div class=\"scope-policy single\">Kebijakan Perusahaan</div><svg viewBox=\"0 0 300 36\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M150 0V36 M50 36V18H250V36\"/></svg><div class=\"scope-groups\"><div><span>Manajer</span><div class=\"scope-benefit\"><span>Cuti Tahunan</span><strong>12 hari</strong></div><div class=\"scope-benefit\"><span>Cuti Pernikahan</span><strong>3 hari</strong></div></div><div><span>Staf Kantor</span><div class=\"scope-benefit\"><span>Cuti Tahunan</span><strong>12 hari</strong></div><div class=\"scope-benefit\"><span>Cuti Pernikahan</span><strong>3 hari</strong></div></div><div><span>Staf Outlet</span><div class=\"scope-benefit\"><span>Cuti Tahunan</span><strong>12 hari</strong></div><div class=\"scope-benefit\"><span>Cuti Pernikahan</span><strong>3 hari</strong></div></div></div></div></div><div class=\"scope-model\"><h3>Kebijakan Berdasarkan Kelompok</h3><div class=\"scope-diagram multiple\"><div class=\"scope-policies\"><div class=\"scope-policy policy-0\">Kebijakan A</div><div class=\"scope-policy policy-1\">Kebijakan B</div><div class=\"scope-policy policy-2\">Kebijakan C</div></div><svg viewBox=\"0 0 300 36\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M50 0V36 M150 0V36 M250 0V36\"/></svg><div class=\"scope-groups\"><div><span>Manajer</span><div class=\"scope-benefit\"><span>Cuti Tahunan</span><strong>18 hari</strong></div><div class=\"scope-benefit\"><span>Cuti Pernikahan</span><strong>5 hari</strong></div></div><div><span>Staf Kantor</span><div class=\"scope-benefit\"><span>Cuti Tahunan</span><strong>15 hari</strong></div><div class=\"scope-benefit\"><span>Cuti Pernikahan</span><strong>4 hari</strong></div></div><div><span>Staf Outlet</span><div class=\"scope-benefit\"><span>Cuti Tahunan</span><strong>12 hari</strong></div><div class=\"scope-benefit\"><span>Cuti Pernikahan</span><strong>3 hari</strong></div></div></div></div></div></div><p class=\"policy-note\">Contoh ilustratif.</p>\n</div></section>\n<section class=\"story-section policy-section\" aria-labelledby=\"policy-groups-title\"><div class=\"story-inner\">\n<h2 class=\"story-title\" id=\"policy-groups-title\">Dasar Pengelompokan</h2>\n<table class=\"problems-table\"><thead><tr><th scope=\"col\">Dasar</th><th scope=\"col\">Contoh</th></tr></thead><tbody><tr><th scope=\"row\">Status Kepegawaian</th><td>Tetap, kontrak</td></tr><tr><th scope=\"row\">Masa Kerja</th><td>Junior, senior</td></tr><tr><th scope=\"row\">Jabatan</th><td>Manajer, staf</td></tr><tr><th scope=\"row\">Unit Organisasi</th><td>Kantor pusat, outlet</td></tr><tr><th scope=\"row\">Lokasi Kerja</th><td>Cabang Malang, cabang Surabaya</td></tr></tbody></table><p class=\"policy-note\">Perbedaan kebijakan tidak boleh mengurangi hak yang dijamin regulasi atau bersifat diskriminatif.</p>\n</div></section>"
  },
  {
-  "id": "09",
-  "phase": 3,
-  "title": "Product Recommendation",
-  "focus": "Alternatif, trade-off, rekomendasi, dan pertanyaan terbuka.",
+  "id": "leave-issuance",
+  "number": "3.2",
+  "phase": 2,
+  "title": "Penerbitan Hak Cuti",
+  "focus": "Pemberian hak otomatis dan manual.",
+  "content": ""
+ },
+ {
+  "id": "leave-balance",
+  "number": "3.3",
+  "phase": 2,
+  "title": "Pengelolaan Hak Cuti",
+  "focus": "Monitoring, penyesuaian, dan masa berlaku hak cuti.",
+  "content": ""
+ },
+ {
+  "id": "leave-request",
+  "number": "3.4",
+  "phase": 2,
+  "title": "Pengajuan Cuti",
+  "focus": "Hak cuti pribadi dan pengajuan karyawan.",
+  "content": ""
+ },
+ {
+  "id": "leave-request-management",
+  "number": "3.5",
+  "phase": 2,
+  "title": "Pengelolaan Pengajuan",
+  "focus": "Persetujuan, penolakan, pencatatan langsung, perubahan, dan pembatalan.",
+  "content": ""
+ },
+ {
+  "id": "07",
+  "number": "3.6",
+  "phase": 2,
+  "title": "Dampak Operasional",
+  "focus": "Dampak cuti terhadap jadwal kerja, presensi, dan reservasi.",
   "content": ""
  }
 ];
