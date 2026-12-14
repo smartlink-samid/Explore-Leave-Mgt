@@ -597,6 +597,24 @@ h2{font-size:clamp(19px,1.8vw,27px);letter-spacing:-.02em;line-height:1.3}
 .approval-diagram svg{display:block;width:100%;max-width:760px;min-width:570px;height:auto;font-family:inherit}
 @media(max-width:650px){.approval-diagram svg{min-width:570px}}
 @media print{.approval-diagram svg{min-width:0}.approval-diagram{overflow:visible}}
+
+/* Dampak Operasional */
+.operational-impact-section .impact-needs{font-size:clamp(14px,1.3vw,17px);line-height:1.5;color:var(--muted);margin:0;max-width:880px}
+.impact-capability{display:grid;grid-template-columns:32px minmax(0,1fr);gap:16px}
+.impact-capability>svg{display:block;width:30px;height:30px;fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.impact-rules{display:grid;gap:5px;font-size:clamp(13px,1.15vw,15px);line-height:1.5;padding-left:20px;margin:8px 0 0}
+.impact-rules li{margin:0}
+.impact-flow{display:grid;justify-items:center;gap:6px;max-width:660px;margin:16px 0 12px}
+.impact-flow-node{width:100%;max-width:310px;border:1px solid var(--line);border-radius:6px;background:#faf8fc;text-align:center;padding:9px 12px;font-size:clamp(12px,1.1vw,14px);line-height:1.4}
+.impact-flow-node strong{font-weight:650}
+.impact-flow-node small{display:block;font-size:12px;color:var(--muted);margin-top:4px;line-height:1.4}
+.impact-flow-arrow{color:var(--accent);font-size:17px;line-height:1.1}
+.impact-flow-branches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:100%}
+.impact-flow-branches>div{display:grid;justify-items:center;gap:6px}
+.impact-flow-branches .impact-flow-node{max-width:none}
+.impact-flow-result{background:#edf6ef;border-color:#bdd8c5;color:#28764c}
+.operational-impact-section .impact-future-empty{font-size:14px;color:var(--muted);margin:0}
+@media(max-width:650px){.impact-capability{grid-template-columns:24px minmax(0,1fr);gap:10px}.impact-capability>svg{width:23px;height:23px}.impact-flow-branches{gap:8px}.impact-flow-node{padding:8px 6px}}
 </style>
 </head>
 <body>
@@ -740,7 +758,9 @@ const chapters=[
   "phase": 2,
   "title": "Dampak Operasional",
   "focus": "Dampak cuti terhadap jadwal kerja, presensi, dan reservasi.",
-  "content": ""
+  "content": "<section class=\"story-section concept-scope-section setup-detail-section operational-impact-section\" aria-label=\"Dampak Operasional\">\n  <div class=\"story-inner concept-scope-inner\">\n    <section aria-labelledby=\"impact-needs\">\n      <h2 id=\"impact-needs\" class=\"concept-section-label\">A. Kebutuhan Bisnis</h2>\n      <p class=\"impact-needs\">Cuti yang sudah disetujui perlu tercermin pada aktivitas operasional perusahaan tanpa harus melakukan penyesuaian secara manual di setiap modul.</p>\n    </section>\n    <section class=\"concept-scope setup-mvp\" aria-labelledby=\"impact-mvp\">\n      <h2 id=\"impact-mvp\" class=\"concept-section-label\">B. MVP</h2>\n      <div class=\"setup-capability impact-capability\">\n        <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M7 3v4M17 3v4M3 10h18M8 14h2M14 14h2M8 18h2M14 18h2\"/></svg>\n        <div><h3>1. Jadwal Kerja</h3><ul class=\"impact-rules\">\n          <li>Informasi cuti ditampilkan pada jadwal kerja karyawan.</li>\n          <li>Jadwal kerja asli tetap dipertahankan.</li>\n          <li>Mendukung cuti sehari penuh dan setengah hari.</li>\n        </ul></div>\n      </div>\n      <div class=\"setup-capability impact-capability\">\n        <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3a9 9 0 0 0-9 9M21 12a9 9 0 0 0-3-6.7M6 15v-3a6 6 0 0 1 12 0v4M9 19v-7a3 3 0 0 1 6 0v7M12 13v9M3 16v2M21 15v3\"/></svg>\n        <div><h3>2. Presensi</h3><ul class=\"impact-rules\">\n          <li>Karyawan tidak dianggap mangkir selama periode cuti.</li>\n          <li>Status kehadiran tercatat sebagai Cuti.</li>\n          <li>Untuk cuti setengah hari, kewajiban presensi tetap berlaku pada waktu kerja yang tersisa.</li>\n        </ul></div>\n      </div>\n      <div class=\"setup-capability impact-capability\">\n        <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M7 3v4M17 3v4M3 10h18M8 15l3 3 5-6\"/></svg>\n        <div><h3>3. Reservasi</h3><ul class=\"impact-rules\">\n          <li>Karyawan tidak tersedia untuk reservasi baru selama periode cuti.</li>\n          <li>Jika terdapat reservasi yang terdampak, atasan dapat memilih anggota pengganti saat menyetujui cuti, seperti pada approval perubahan shift.</li>\n          <li>Pemilihan anggota pengganti bersifat opsional.</li>\n        </ul>\n        <div class=\"impact-flow\" role=\"img\" aria-label=\"Persetujuan cuti dengan reservasi terdampak. Atasan dapat memilih pengganti untuk mengalihkan reservasi atau melanjutkan tanpa pengganti agar ditangani kemudian oleh pengelola. Kedua jalur dapat berakhir dengan cuti disetujui.\">\n          <div class=\"impact-flow-node\"><strong>Persetujuan Cuti</strong></div>\n          <span class=\"impact-flow-arrow\" aria-hidden=\"true\">↓</span>\n          <div class=\"impact-flow-node\"><strong>Terdapat Reservasi Terdampak</strong></div>\n          <div class=\"impact-flow-branches\">\n            <div><span class=\"impact-flow-arrow\" aria-hidden=\"true\">↓</span><div class=\"impact-flow-node\"><strong>Pilih Pengganti</strong><small>Reservasi dialihkan kepada anggota pengganti.</small></div></div>\n            <div><span class=\"impact-flow-arrow\" aria-hidden=\"true\">↓</span><div class=\"impact-flow-node\"><strong>Tanpa Pengganti</strong><small>Reservasi ditangani kemudian oleh pengelola.</small></div></div>\n          </div>\n          <span class=\"impact-flow-arrow\" aria-hidden=\"true\">↓</span>\n          <div class=\"impact-flow-node impact-flow-result\"><strong>Cuti Disetujui</strong></div>\n        </div>\n        <p>Keberadaan reservasi atau ketersediaan anggota pengganti tidak menghalangi persetujuan cuti.</p></div>\n      </div>\n      <p class=\"concept-scope-note\">Dampak berlaku ketika cuti disetujui atau dicatat langsung oleh pengelola.</p>\n    </section>\n    <section class=\"concept-scope setup-future\" aria-labelledby=\"impact-future\">\n      <h2 id=\"impact-future\" class=\"concept-section-label\">C. Future Scope</h2>\n      <p class=\"impact-future-empty\">—</p>\n    </section>\n  </div>\n</section>",
+  "layout": "story",
+  "partial": false
  }
 ];
 const $=id=>document.getElementById(id);
