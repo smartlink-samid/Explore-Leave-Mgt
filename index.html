@@ -468,6 +468,28 @@ h2{font-size:clamp(19px,1.8vw,27px);letter-spacing:-.02em;line-height:1.3}
 .story .annual-mechanism-note a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
 @media(max-width:650px){.story .annual-mechanism-group .mechanism-three col:nth-child(1){width:24%}.story .annual-mechanism-group .mechanism-three col:nth-child(2){width:27%}.story .annual-mechanism-group .mechanism-three col:nth-child(3){width:49%}.story .annual-mechanism-group .annual-table{font-size:12px}}
 
+
+/* Mechanism 2.3 — leave lifecycle */
+.lifecycle-section{padding-top:clamp(28px,5vh,60px);padding-bottom:clamp(34px,6vh,76px)}
+.lifecycle-section .lifecycle-inner{animation:none;opacity:1;transform:none}
+.lifecycle-diagram{overflow-x:auto;overscroll-behavior-inline:contain;padding:4px 0}
+.lifecycle-diagram:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.lifecycle-svg{display:block;width:100%;min-width:760px;height:auto;font-family:inherit}
+.lifecycle-svg .lc-connect{fill:none;stroke:#968ba3;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.lifecycle-svg .lc-return{stroke-dasharray:4 4}
+.lifecycle-svg .lc-node rect{fill:var(--paper);stroke:#ded9e4;stroke-width:1.3}
+.lifecycle-svg .lc-confirmed rect{fill:#f2ebfa;stroke:#aa8aca;stroke-width:1.5}
+.lifecycle-svg .lc-finished rect{fill:#f4f1f7;stroke:#cec3dc}
+.lifecycle-svg .lc-stopped rect{fill:#fff8f2;stroke:#e8c5a9}
+.lifecycle-svg text{text-anchor:middle;fill:var(--ink)}
+.lifecycle-svg .lc-label{font-size:15px;font-weight:650}
+.lifecycle-svg .lc-sub{font-size:12.5px;fill:var(--muted)}
+.lifecycle-svg .lc-edge-label{font-size:11px;font-weight:550;fill:var(--muted)}
+.lifecycle-svg .lc-confirmed .lc-sub{fill:var(--accent);font-weight:600}
+.story .lifecycle-note{margin:8px 0 0;text-align:center;color:var(--muted);font-size:12px;line-height:1.55}
+@media(max-width:850px){.lifecycle-section{padding-inline:6vw}.story .lifecycle-note{text-align:left}}
+@media(max-width:650px){.lifecycle-section{padding:28px 24px 48px;justify-content:flex-start}.lifecycle-svg{min-width:760px}}
+@media print{.lifecycle-svg{min-width:0}.lifecycle-diagram{overflow:visible}.lifecycle-section{padding:20px 0}}
 </style>
 </head>
 <body>
@@ -537,9 +559,12 @@ const chapters=[
  {
   "id": "04",
   "phase": 1,
-  "title": "Leave Lifecycle",
-  "focus": "Pengajuan, persetujuan, penolakan, penggunaan, dan pembatalan.",
-  "content": ""
+  "title": "Siklus Pengelolaan Cuti",
+  "focus": "Inisiasi, persetujuan, perubahan, pembatalan, dan penyelesaian cuti.",
+  "content": "<section class=\"story-section lifecycle-section\" aria-label=\"Siklus Pengelolaan Cuti\">\n  <div class=\"story-inner lifecycle-inner\">\n    <div class=\"lifecycle-diagram\" role=\"region\" aria-label=\"Diagram siklus cuti\" tabindex=\"0\">\n      <svg class=\"lifecycle-svg\" viewBox=\"0 0 1080 378\" role=\"img\" aria-labelledby=\"lifecycle-title lifecycle-desc\" xmlns=\"http://www.w3.org/2000/svg\">\n        <title id=\"lifecycle-title\">Siklus pengelolaan cuti</title>\n        <desc id=\"lifecycle-desc\">Karyawan mengajukan cuti, lalu persetujuan dapat melalui atasan dan HR sesuai kebijakan. Pengajuan ditolak atau disetujui. Pencatatan langsung yang dikonfirmasi juga menghasilkan cuti terkonfirmasi. Saldo berkurang saat cuti dikonfirmasi. Cuti dapat diubah atau dibatalkan sebelum pelaksanaan sesuai ketentuan; saldo disesuaikan atau dikembalikan setelah disahkan. Cuti selesai saat periode berakhir.</desc>\n        <defs><marker id=\"lc-arrow\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\" markerUnits=\"userSpaceOnUse\"><path d=\"M0 0L8 4L0 8Z\" fill=\"#968ba3\"/></marker></defs>\n        <g class=\"lc-connect\" marker-end=\"url(#lc-arrow)\">\n          <path d=\"M190 167H226\"/><path d=\"M446 167H491\"/><path d=\"M683 167H728\"/><path d=\"M883 167H923\"/>\n          <path d=\"M587 84V126\"/><path d=\"M336 208V280\"/>\n          <path d=\"M587 208V250H553V280\"/><path d=\"M587 250H809V280\"/>\n          <path class=\"lc-return\" d=\"M453 316H448V224H515V208\"/>\n        </g>\n        <text class=\"lc-edge-label\" x=\"468\" y=\"155\">Disetujui</text>\n        <text class=\"lc-edge-label\" x=\"336\" y=\"246\">Ditolak</text>\n        <text class=\"lc-edge-label\" x=\"633\" y=\"108\">Dikonfirmasi</text>\n        <g class=\"lc-node\" transform=\"translate(491 12)\">\n          <rect width=\"192\" height=\"72\" rx=\"8\"/><text x=\"96\" y=\"29\" class=\"lc-label\">Pencatatan langsung</text><text x=\"96\" y=\"50\" class=\"lc-sub\">HR / pihak berwenang</text>\n        </g>\n        <g class=\"lc-node\" transform=\"translate(12 126)\">\n          <rect width=\"178\" height=\"82\" rx=\"8\"/><text x=\"89\" y=\"27\" class=\"lc-label\">Pengajuan cuti</text><text x=\"89\" y=\"47\" class=\"lc-sub\">Oleh karyawan</text><text x=\"89\" y=\"65\" class=\"lc-sub\">Saldo tetap</text>\n        </g>\n        <g class=\"lc-node\" transform=\"translate(226 126)\">\n          <rect width=\"220\" height=\"82\" rx=\"8\"/><text x=\"110\" y=\"25\" class=\"lc-label\">Proses persetujuan</text><text x=\"110\" y=\"45\" class=\"lc-sub\">Satu atau beberapa tahap</text><text x=\"110\" y=\"64\" class=\"lc-sub\">Misalnya: Atasan → HR</text>\n        </g>\n        <g class=\"lc-node lc-confirmed\" transform=\"translate(491 126)\">\n          <rect width=\"192\" height=\"82\" rx=\"8\"/><text x=\"96\" y=\"34\" class=\"lc-label\">Cuti terkonfirmasi</text><text x=\"96\" y=\"57\" class=\"lc-sub\">Saldo berkurang</text>\n        </g>\n        <g class=\"lc-node\" transform=\"translate(728 126)\">\n          <rect width=\"155\" height=\"82\" rx=\"8\"/><text x=\"77.5\" y=\"34\" class=\"lc-label\">Pelaksanaan</text><text x=\"77.5\" y=\"57\" class=\"lc-sub\">Karyawan cuti</text>\n        </g>\n        <g class=\"lc-node lc-finished\" transform=\"translate(923 126)\">\n          <rect width=\"145\" height=\"82\" rx=\"8\"/><text x=\"72.5\" y=\"34\" class=\"lc-label\">Cuti selesai</text><text x=\"72.5\" y=\"57\" class=\"lc-sub\">Periode berakhir</text>\n        </g>\n        <g class=\"lc-node lc-stopped\" transform=\"translate(239 280)\">\n          <rect width=\"194\" height=\"72\" rx=\"8\"/><text x=\"97\" y=\"29\" class=\"lc-label\">Pengajuan ditolak</text><text x=\"97\" y=\"51\" class=\"lc-sub\">Saldo tetap</text>\n        </g>\n        <g class=\"lc-node\" transform=\"translate(453 280)\">\n          <rect width=\"200\" height=\"72\" rx=\"8\"/><text x=\"100\" y=\"29\" class=\"lc-label\">Perubahan disahkan</text><text x=\"100\" y=\"51\" class=\"lc-sub\">Saldo disesuaikan</text>\n        </g>\n        <g class=\"lc-node lc-stopped\" transform=\"translate(707 280)\">\n          <rect width=\"204\" height=\"72\" rx=\"8\"/><text x=\"102\" y=\"29\" class=\"lc-label\">Pembatalan disahkan</text><text x=\"102\" y=\"51\" class=\"lc-sub\">Saldo dikembalikan</text>\n        </g>\n      </svg>\n    </div>\n    <p class=\"lifecycle-note\">Sebelum disetujui, perubahan atau pembatalan tidak mengubah saldo. Dampak saldo hanya berlaku untuk cuti berbasis saldo.</p>\n  </div>\n</section>",
+  "layout": "story",
+  "number": "2.3",
+  "partial": false
  },
  {
   "id": "05",
