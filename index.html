@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leave Management — Business Domain Exploration</title>
+<style>
+:root{color-scheme:light;--bg:#f7f5fb;--white:#fff;--ink:#241b35;--muted:#6b6479;--line:#e9e3f0;--purple:#7440c9;--purple-soft:#f0e7ff;--orange:#e87928;--orange-soft:#fff1df}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5}button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid var(--orange);outline-offset:3px}button:disabled{cursor:not-allowed;opacity:.4}.shell{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:100vh}.side{background:var(--white);border-right:1px solid var(--line);padding:26px 20px;display:flex;flex-direction:column;gap:20px}.mark{font-size:11px;font-weight:800;letter-spacing:1.4px;color:var(--purple);text-transform:uppercase}.brand{font-size:22px;font-weight:800;letter-spacing:-.7px;line-height:1.2;margin:6px 0}.sub{font-size:12px;color:var(--muted)}.group{margin:18px 0 6px;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}.nav button{width:100%;text-align:left;border:0;border-radius:10px;background:transparent;padding:10px 9px;display:flex;gap:10px;align-items:center;color:var(--ink);font-size:13px}.nav button:hover{background:var(--bg)}.nav button[aria-current="page"]{background:var(--purple-soft);color:var(--purple);font-weight:750}.number{font-size:11px;font-variant-numeric:tabular-nums;min-width:18px}.dot{width:7px;height:7px;border-radius:50%;margin-left:auto;background:#c9c2d2;flex-shrink:0}.dot.ready{background:#24845f}.main{padding:clamp(22px,5vw,68px);display:flex;flex-direction:column;gap:24px;max-width:1400px;width:100%;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.progress{height:5px;border-radius:10px;background:var(--line);overflow:hidden;margin-top:8px}.progress span{display:block;height:100%;background:var(--purple);transition:width .2s}.status{font-size:12px;color:#8c4b13;background:var(--orange-soft);padding:6px 10px;border-radius:999px;font-weight:650}.status.ready{color:#176342;background:#e3f5eb}.slide{min-height:460px;background:var(--white);border:1px solid var(--line);border-radius:22px;box-shadow:0 10px 35px #35225508;padding:clamp(24px,5vw,56px);display:flex;flex-direction:column;gap:24px;overflow:hidden}.eyebrow{color:var(--purple);font-size:12px;text-transform:uppercase;font-weight:800;letter-spacing:1.3px}h1{font-size:clamp(32px,4.4vw,58px);line-height:1.1;letter-spacing:-1.8px;margin:0}h2{font-size:21px;margin:0 0 10px}.lead{font-size:clamp(16px,2vw,21px);color:var(--muted);max-width:760px;margin:0}.panel{border:1px dashed #d8c8ef;background:#faf7ff;border-radius:14px;padding:24px;color:var(--muted)}.panel b{color:var(--ink)}.footer{display:flex;align-items:center;justify-content:space-between;gap:10px}.actions{display:flex;gap:8px}.btn{border:1px solid var(--line);background:white;color:var(--ink);padding:10px 15px;border-radius:10px;font-weight:650}.btn.primary{background:var(--purple);border-color:var(--purple);color:white}.meta{font-size:12px;color:var(--muted)}.cover-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.phase{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:left;color:var(--ink)}.phase:nth-child(even){background:#fff8f1}.phase strong{display:block;margin-bottom:5px}.phase span{font-size:13px;color:var(--muted)}.phase:hover{border-color:var(--purple)}@media(max-width:760px){.shell{grid-template-columns:1fr}.side{border-right:0;border-bottom:1px solid var(--line);padding:18px}.nav{display:grid;grid-template-columns:1fr 1fr;gap:3px 10px}.group{grid-column:1/-1;margin-top:8px}.nav button{padding:8px 5px}.main{padding:20px}.slide{min-height:350px}.cover-grid{grid-template-columns:1fr}.footer{flex-wrap:wrap}}
+@media print{.shell{display:block}.side,.footer,.top{display:none}.main{padding:0}.slide{border:0;box-shadow:none;min-height:0}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="side"><div><div class="mark">Product Discovery</div><div class="brand">Leave Management</div><div class="sub">Business Domain Exploration</div></div><nav class="nav" id="nav" aria-label="Daftar chapter"></nav></aside>
+<main class="main">
+<header class="top"><div><div class="meta" id="progressText"></div><div class="progress" role="progressbar" aria-label="Progres persetujuan chapter" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><span id="progressFill"></span></div></div><span id="status" class="status"></span></header>
+<article class="slide" id="slide" aria-live="polite"></article>
+<footer class="footer"><span class="meta" id="counter"></span><div class="actions"><button class="btn" id="prev">← Sebelumnya</button><button class="btn primary" id="next">Selanjutnya →</button></div></footer>
+</main>
+</div>
+<script>
+"use strict";
+const phases=[
+ {name:"Understanding",desc:"Memahami konsep dan kebijakan cuti."},
+ {name:"Mechanism",desc:"Memahami cara pengelolaan cuti bekerja."},
+ {name:"Modeling",desc:"Memetakan entitas dan integrasi sistem."},
+ {name:"Recommendation",desc:"Merumuskan arah implementasi produk."}
+];
+// Isi chapter hanya setelah disepakati. content adalah HTML materi yang telah disetujui.
+const chapters=[
+ {id:"01",phase:0,title:"Business Overview",focus:"Definisi, permasalahan, tujuan, dan ruang lingkup pengelolaan cuti.",content:""},
+ {id:"02",phase:0,title:"Leave Classification",focus:"Jenis cuti dan karakteristik yang membedakan setiap jenis.",content:""},
+ {id:"03",phase:0,title:"Leave Policy",focus:"Kebijakan, kelayakan, kuota, periode, dan ketentuan cuti.",content:""},
+ {id:"04",phase:1,title:"Leave Entitlement & Balance",focus:"Alokasi, accrual, prorata, carry over, kedaluwarsa, dan penyesuaian saldo.",content:""},
+ {id:"05",phase:1,title:"Leave Lifecycle",focus:"Pengajuan, persetujuan, penolakan, penggunaan, dan pembatalan.",content:""},
+ {id:"06",phase:1,title:"Business Rules & Cases",focus:"Validasi, pembatasan, konflik, pengecualian, dan studi kasus.",content:""},
+ {id:"07",phase:2,title:"Entity Mapping",focus:"Entitas, atribut, hubungan, dan tanggung jawab.",content:""},
+ {id:"08",phase:2,title:"System Integration",focus:"Hubungan cuti dengan jadwal kerja, presensi, payroll, dan operasional.",content:""},
+ {id:"09",phase:3,title:"Product Capability",focus:"Kemampuan yang dibutuhkan sistem pengelolaan cuti.",content:""},
+ {id:"10",phase:3,title:"Product Recommendation",focus:"Alternatif, trade-off, rekomendasi, dan pertanyaan terbuka.",content:""}
+];
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const indexFromHash=()=>{const hash=location.hash.slice(1);const i=chapters.findIndex(c=>c.id===hash);return i<0?0:i+1;};
+let active=indexFromHash();
+function go(i){active=Math.max(0,Math.min(chapters.length,i));const h=active?chapters[active-1].id:"overview";if(location.hash!=="#"+h)history.replaceState(null,"","#"+h);render();}
+function navButton(label,index,number,done){const b=document.createElement("button");b.type="button";b.dataset.index=index;b.innerHTML='<span class="number">'+esc(number)+'</span><span>'+esc(label)+'</span>'+(index?'<span class="dot '+(done?'ready':'')+'"></span>':'');if(active===index)b.setAttribute("aria-current","page");b.onclick=()=>go(index);return b;}
+function render(){const nav=$("nav");nav.replaceChildren();nav.append(navButton("Overview",0,"—",false));phases.forEach((p,phase)=>{const h=document.createElement("div");h.className="group";h.textContent=p.name;nav.append(h);chapters.forEach((c,i)=>{if(c.phase===phase)nav.append(navButton(c.title,i+1,c.id,!!c.content));});});const done=chapters.filter(c=>c.content.trim()).length;$("progressText").textContent=done+" / "+chapters.length+" chapter disepakati";$("progressFill").style.width=(100*done/chapters.length)+"%";document.querySelector('[role="progressbar"]').setAttribute("aria-valuenow",done);
+const status=$("status");if(active===0){status.className="status";status.textContent="Kerangka eksplorasi";$("slide").innerHTML='<div class="eyebrow">Free exploration · Roadmap</div><h1>Leave Management</h1><p class="lead">Memahami pengelolaan cuti, dari konsep bisnis hingga arah implementasi produk.</p><div class="cover-grid">'+phases.map((p,i)=>'<button class="phase" data-phase="'+i+'"><strong>0'+(i+1)+' · '+esc(p.name)+'</strong><span>'+esc(p.desc)+'</span></button>').join("")+'</div>';document.querySelectorAll("[data-phase]").forEach(b=>b.onclick=()=>go(chapters.findIndex(c=>c.phase===Number(b.dataset.phase))+1));}else{const c=chapters[active-1];status.className="status"+(c.content?" ready":"");status.textContent=c.content?"Disepakati":"Menunggu eksplorasi / ACC";$("slide").innerHTML='<div class="eyebrow">'+esc(phases[c.phase].name)+' / Chapter '+c.id+'</div><h1>'+esc(c.title)+'</h1><p class="lead">'+esc(c.focus)+'</p>'+(c.content||'<div class="panel"><b>Materi belum dipublikasikan</b><p>Isi chapter akan ditambahkan setelah diskusi dan persetujuan.</p></div>');}
+$("counter").textContent=active===0?"Overview":("Chapter "+active+" / "+chapters.length);$("prev").disabled=active===0;$("next").disabled=active===chapters.length;}
+$("prev").onclick=()=>go(active-1);$("next").onclick=()=>go(active+1);window.addEventListener("hashchange",()=>{active=indexFromHash();render();});document.addEventListener("keydown",e=>{if(e.altKey||e.ctrlKey||e.metaKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==="ArrowRight"){e.preventDefault();go(active+1);}else if(e.key==="ArrowLeft"){e.preventDefault();go(active-1);}});render();
+</script>
+</body>
+</html>
