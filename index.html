@@ -53,6 +53,39 @@ h2{font-size:clamp(22px,2.5vw,38px);line-height:1.15;letter-spacing:-.035em}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 @media print{.shell,.main,.deck{display:block;height:auto;min-height:0;overflow:visible}.sidebar,.controls,.backdrop{display:none!important}.slide{min-height:0}}
 :fullscreen{background:var(--canvas)}
+
+/* Continuous editorial chapters */
+.slide.story{display:block;min-height:100%;padding:0}
+.story .slide-body{max-width:none;font-size:clamp(16px,1.55vw,24px)}
+.story-section{min-height:calc(100vh - var(--control-height));min-height:calc(100dvh - var(--control-height));display:flex;flex-direction:column;justify-content:center;padding:clamp(38px,6vh,84px) clamp(26px,10vw,160px) clamp(76px,10vh,108px)}
+.story-inner{width:100%;max-width:1120px;margin-inline:auto}
+.story .cover-rule{margin-bottom:24px}
+.story-intro h1{font-size:clamp(42px,6.8vw,104px);max-width:100%;color:var(--accent);letter-spacing:-.055em}
+.story-intro h1 span{color:var(--orange)}
+.story .definition{font-size:clamp(22px,3.2vw,46px);line-height:1.3;letter-spacing:-.025em;max-width:29ch;margin:24px 0 38px}
+.story .purpose{max-width:43ch}
+.story .purpose h2{font-size:clamp(14px,1.3vw,19px);font-weight:650;letter-spacing:0;color:var(--muted);margin:0 0 8px}
+.story .purpose p{font-size:clamp(18px,2vw,29px);line-height:1.4;margin:0}
+.story-title{font-size:clamp(32px,4.2vw,65px);line-height:1.12;margin-bottom:clamp(24px,4vh,48px)}
+.story .problems-table{width:100%;font-size:clamp(15px,1.65vw,23px);line-height:1.45;table-layout:fixed}
+.story .problems-table th,.story .problems-table td{padding:clamp(12px,2vh,25px) 0;vertical-align:top;border-bottom:1px solid var(--line)}
+.story .problems-table th:first-child{width:27%;padding-right:20px}
+.story .problems-table thead th{font-size:clamp(12px,1.15vw,16px);color:var(--muted);font-weight:600}
+.story .problems-table tbody th{font-weight:650}
+.story .problems-table tr:last-child th,.story .problems-table tr:last-child td{border-bottom:0}
+.story .pillars-list{display:grid;gap:clamp(20px,3vh,40px);margin:0;padding:0;list-style:none}
+.pillars-list li{display:grid;grid-template-columns:clamp(40px,6vw,88px) 1fr;gap:clamp(12px,2vw,26px);align-items:start}
+.pillar-number{font-size:clamp(26px,3.5vw,54px);font-weight:700;line-height:1.1;color:var(--accent);letter-spacing:-.045em}
+.pillars-list li:nth-child(even) .pillar-number{color:var(--orange)}
+.pillars-list h3{font-size:clamp(20px,2.3vw,35px);line-height:1.2;font-weight:650;margin:0 0 4px;letter-spacing:-.025em}
+.story .pillars-list p{font-size:clamp(15px,1.65vw,23px);color:var(--muted);margin:0}
+.scroll-hint{position:absolute;bottom:calc(var(--control-height) + 9px);left:50%;transform:translateX(-50%);width:48px;height:42px;display:grid;place-items:center;padding:0;background:none;border:0;box-shadow:none;color:var(--accent);z-index:10}
+.scroll-hint svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;animation:scroll-nudge 1.8s ease-in-out infinite}
+@keyframes scroll-nudge{0%,100%{transform:translateY(-3px)}50%{transform:translateY(4px)}}
+@media(max-width:600px){.story-section{padding:36px 24px 76px}.story .problems-table th:first-child{width:32%;padding-right:12px}.story .definition{margin:20px 0 30px}}
+@media(prefers-reduced-motion:reduce){.scroll-hint svg{animation:none}}
+@media print{.story-section{min-height:0;padding:30px 0;break-inside:avoid}.scroll-hint{display:none!important}}
+
 </style>
 </head>
 <body>
@@ -64,6 +97,7 @@ h2{font-size:clamp(22px,2.5vw,38px);line-height:1.15;letter-spacing:-.035em}
 <button id="backdrop" class="backdrop" aria-label="Tutup sidebar" tabindex="-1" hidden></button>
 <main class="main">
  <div class="deck"><article id="slide" class="slide" aria-live="polite"></article></div>
+ <button id="scrollHint" class="scroll-hint" type="button" aria-label="Gulir ke bagian berikutnya" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></button>
  <footer class="controls" aria-label="Kontrol presentasi">
   <button id="menu" class="icon" type="button" aria-label="Buka sidebar" title="Buka sidebar" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></button>
   <div class="pager">
@@ -79,7 +113,7 @@ h2{font-size:clamp(22px,2.5vw,38px);line-height:1.15;letter-spacing:-.035em}
 "use strict";
 const phases=["Understanding","Mechanism","Modeling","Recommendation"];
 const chapters=[
- {id:"01",phase:0,title:"Business Overview",focus:"Definisi, permasalahan, tujuan, dan ruang lingkup pengelolaan cuti.",content:""},
+ {id:"01",phase:0,title:"Business Overview",focus:"Definisi, permasalahan, tujuan, dan ruang lingkup pengelolaan cuti.",layout:"story",content:"<section class=\"story-section story-intro\" aria-labelledby=\"overview-title\">\n  <div class=\"story-inner\">\n    <div class=\"cover-rule\"></div>\n    <h1 id=\"overview-title\">Pengelolaan Cuti<span>.</span></h1>\n    <p class=\"definition\">Proses mengatur hak, penggunaan, dan pencatatan cuti karyawan.</p>\n    <div class=\"purpose\"><h2>Tujuan</h2><p>Memenuhi hak karyawan dan menjaga keberlangsungan operasional perusahaan.</p></div>\n  </div>\n</section>\n<section class=\"story-section\" aria-labelledby=\"problems-title\">\n  <div class=\"story-inner\">\n    <h2 class=\"story-title\" id=\"problems-title\">Permasalahan Bisnis</h2>\n    <table class=\"problems-table\">\n      <thead><tr><th scope=\"col\">Perspektif</th><th scope=\"col\">Permasalahan</th></tr></thead>\n      <tbody>\n        <tr><th scope=\"row\">Karyawan</th><td>Tidak mengetahui hak dan sisa cutinya.</td></tr>\n        <tr><th scope=\"row\">Atasan</th><td>Kesulitan mempertimbangkan pengajuan berdasarkan kebutuhan operasional.</td></tr>\n        <tr><th scope=\"row\">HR</th><td>Kesulitan mengelola kebijakan, alokasi, dan saldo cuti.</td></tr>\n        <tr><th scope=\"row\">Operasional</th><td>Kekurangan tenaga kerja akibat cuti yang bertabrakan.</td></tr>\n        <tr><th scope=\"row\">Perusahaan</th><td>Risiko ketidaksesuaian penerapan kebijakan dan hak karyawan.</td></tr>\n      </tbody>\n    </table>\n  </div>\n</section>\n<section class=\"story-section\" aria-labelledby=\"pillars-title\">\n  <div class=\"story-inner\">\n    <h2 class=\"story-title\" id=\"pillars-title\">Pilar Pengelolaan Cuti</h2>\n    <ol class=\"pillars-list\">\n      <li><span class=\"pillar-number\" aria-hidden=\"true\">01</span><div><h3>Kebijakan Cuti</h3><p>Mengatur jenis dan ketentuan cuti.</p></div></li>\n      <li><span class=\"pillar-number\" aria-hidden=\"true\">02</span><div><h3>Hak &amp; Saldo Cuti</h3><p>Mengelola pemberian hak dan saldo cuti.</p></div></li>\n      <li><span class=\"pillar-number\" aria-hidden=\"true\">03</span><div><h3>Penggunaan Cuti</h3><p>Mengelola pengajuan hingga pelaksanaan cuti.</p></div></li>\n      <li><span class=\"pillar-number\" aria-hidden=\"true\">04</span><div><h3>Pengendalian Cuti</h3><p>Memastikan penggunaan cuti sesuai ketentuan.</p></div></li>\n    </ol>\n  </div>\n</section>"},
  {id:"02",phase:0,title:"Leave Classification",focus:"Jenis cuti dan karakteristik yang membedakan setiap jenis.",content:""},
  {id:"03",phase:0,title:"Leave Policy",focus:"Kebijakan, kelayakan, kuota, periode, dan ketentuan cuti.",content:""},
  {id:"04",phase:1,title:"Leave Entitlement & Balance",focus:"Alokasi, accrual, prorata, carry over, kedaluwarsa, dan penyesuaian saldo.",content:""},
@@ -95,6 +129,27 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const pad=n=>String(n).padStart(2,"0");
 const indexFromHash=()=>{const i=chapters.findIndex(c=>c.id===location.hash.slice(1));return i<0?0:i+1};
 let active=indexFromHash(),sideOpen=false;
+const deck=document.querySelector(".deck"),scrollHint=$("scrollHint");
+function updateScrollHint(){
+ const remaining=deck.scrollHeight-deck.clientHeight-deck.scrollTop;
+ scrollHint.hidden=sideOpen||remaining<=3;
+}
+function scrollNextSection(){
+ const top=deck.getBoundingClientRect().top;
+ const current=deck.scrollTop;
+ const next=Array.from(deck.querySelectorAll(".story-section")).map(s=>s.getBoundingClientRect().top-top+current).find(y=>y>current+8);
+ const max=deck.scrollHeight-deck.clientHeight;
+ const target=Math.min(max,next===undefined?current+deck.clientHeight*.85:next);
+ deck.scrollTo({top:target,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+}
+scrollHint.onclick=scrollNextSection;
+deck.addEventListener("scroll",updateScrollHint,{passive:true});
+window.addEventListener("resize",updateScrollHint);
+if(typeof ResizeObserver==="function"){
+ const resizeObserver=new ResizeObserver(updateScrollHint);
+ resizeObserver.observe(deck);
+ resizeObserver.observe($("slide"));
+}
 function setSidebar(open,restore=false){
  sideOpen=Boolean(open);
  $("shell").classList.toggle("open",sideOpen);
@@ -105,6 +160,7 @@ function setSidebar(open,restore=false){
  $("menu").title=sideOpen?"Tutup sidebar":"Buka sidebar";
  if(sideOpen)$("nav").querySelector("[aria-current=page]")?.focus();
  if(!sideOpen&&restore)$("menu").focus();
+ updateScrollHint();
 }
 function go(i,fromMenu=false){
  active=Math.max(0,Math.min(chapters.length,i));
@@ -112,7 +168,8 @@ function go(i,fromMenu=false){
  if(location.hash!=="#"+hash)history.replaceState(null,"","#"+hash);
  render();
  if(fromMenu)setSidebar(false,true);
- document.querySelector(".deck").scrollTop=0;
+ deck.scrollTop=0;
+ updateScrollHint();
 }
 function navButton(name,index,num,done){
  const b=document.createElement("button");b.type="button";
@@ -134,11 +191,17 @@ function render(){
   slide.querySelectorAll("[data-phase]").forEach(b=>b.onclick=()=>go(chapters.findIndex(c=>c.phase===Number(b.dataset.phase))+1));
  }else{
   const c=chapters[active-1],hasContent=Boolean(c.content.trim());
-  slide.className="slide"+(hasContent?" has-content":"");
-  slide.innerHTML='<div><div class="chapter-label">'+c.id+' / '+esc(phases[c.phase])+'</div><h1>'+esc(c.title)+'</h1></div>'+(hasContent?'<div class="slide-body">'+c.content+'</div>':'<p class="empty">Belum dibahas.</p>');
+  if(hasContent&&c.layout==="story"){
+   slide.className="slide story";
+   slide.innerHTML='<div class="slide-body">'+c.content+'</div>';
+  }else{
+   slide.className="slide"+(hasContent?" has-content":"");
+   slide.innerHTML='<div><div class="chapter-label">'+c.id+' / '+esc(phases[c.phase])+'</div><h1>'+esc(c.title)+'</h1></div>'+(hasContent?'<div class="slide-body">'+c.content+'</div>':'<p class="empty">Belum dibahas.</p>');
+  }
  }
  $("counter").textContent=pad(active)+" / "+pad(chapters.length);
  $("prev").disabled=active===0;$("next").disabled=active===chapters.length;
+ requestAnimationFrame(updateScrollHint);
 }
 $("menu").onclick=()=>setSidebar(!sideOpen);
 $("backdrop").onclick=()=>setSidebar(false,true);
@@ -147,8 +210,8 @@ $("next").onclick=()=>go(active+1);
 const full=$("fullscreen");
 if(!document.fullscreenEnabled)full.hidden=true;
 full.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){console.warn("Fullscreen unavailable",e)}};
-document.addEventListener("fullscreenchange",()=>{const label=document.fullscreenElement?"Keluar layar penuh":"Layar penuh";full.title=label;full.setAttribute("aria-label",label)});
-window.addEventListener("hashchange",()=>{active=indexFromHash();render()});
+document.addEventListener("fullscreenchange",()=>{const label=document.fullscreenElement?"Keluar layar penuh":"Layar penuh";full.title=label;full.setAttribute("aria-label",label);requestAnimationFrame(updateScrollHint)});
+window.addEventListener("hashchange",()=>{active=indexFromHash();render();deck.scrollTop=0;updateScrollHint()});
 document.addEventListener("keydown",e=>{
  if(e.key==="Escape"&&sideOpen){setSidebar(false,true);return}
  if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target.closest("input,textarea,select,[contenteditable=true]"))return;
