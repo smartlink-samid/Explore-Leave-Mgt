@@ -572,6 +572,11 @@ h2{font-size:clamp(19px,1.8vw,27px);letter-spacing:-.02em;line-height:1.3}
 .balance-symbol{display:inline-block;font-size:20px;line-height:1;margin-right:4px}
 .balance-section .concept-scope-note{margin-top:0}
 @media(max-width:650px){.balance-needs-grid,.balance-monitor,.balance-options{grid-template-columns:1fr}.balance-options{gap:10px}}
+
+/* Pengajuan Cuti */
+.request-section .request-rules{display:grid;gap:5px;font-size:clamp(13px,1.15vw,15px);line-height:1.5;padding-left:20px;margin:0}
+.request-section .request-rules li{margin:0}
+.request-section .setup-future ul{grid-template-columns:1fr}
 </style>
 </head>
 <body>
@@ -694,8 +699,10 @@ const chapters=[
   "number": "3.4",
   "phase": 2,
   "title": "Pengajuan Cuti",
-  "focus": "Hak cuti pribadi dan pengajuan karyawan.",
-  "content": ""
+  "focus": "Hak cuti pribadi, pengajuan Cuti Tahunan dan Cuti Khusus, monitoring, serta pembatalan pengajuan.",
+  "content": "<section class=\"story-section concept-scope-section setup-detail-section request-section\" aria-label=\"Pengajuan Cuti\">\n  <div class=\"story-inner concept-scope-inner\">\n    <section aria-labelledby=\"request-needs\">\n      <h2 id=\"request-needs\" class=\"concept-section-label\">A. Kebutuhan Bisnis</h2>\n      <div class=\"concept-needs-grid balance-needs-grid\">\n        <div class=\"concept-need\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 5h16a2 2 0 0 1 2 2v12H5a2 2 0 0 1-2-2V5zm0 2h16M21 11h-6v4h6M17 13h.1\"/></svg><div><h3>Informasi Hak Cuti</h3><p>Karyawan mengetahui hak dan sisa saldo cutinya tanpa harus bertanya kepada HR.</p></div></div>\n        <div class=\"concept-need\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 5h18v16H3zM7 3v4M17 3v4M3 10h18M8 15h8M12 11v8\"/></svg><div><h3>Pengajuan Mandiri</h3><p>Karyawan dapat mengajukan cuti tanpa melalui formulir manual atau chat pribadi.</p></div></div>\n        <div class=\"concept-need\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 12a9 9 0 1 0 2-5.7L2 9m0-5v5h5M12 7v5l3 2\"/></svg><div><h3>Monitoring Pengajuan</h3><p>Karyawan mengetahui status dan riwayat pengajuan cutinya.</p></div></div>\n      </div>\n    </section>\n    <section class=\"concept-scope setup-mvp\" aria-labelledby=\"request-mvp\">\n      <h2 id=\"request-mvp\" class=\"concept-section-label\">B. MVP</h2>\n      <div class=\"setup-capability\">\n        <h3>1. Informasi Hak Cuti Pribadi</h3>\n        <p>Karyawan dapat melihat saldo Cuti Tahunan, masa berlaku saldo, riwayat penggunaan, dan jenis Cuti Khusus yang tersedia.</p>\n      </div>\n      <div class=\"setup-capability\">\n        <h3>2. Pengajuan Cuti</h3>\n        <div class=\"setup-parameter-grid\">\n          <div><h4>Cuti Tahunan</h4><ul class=\"request-rules\">\n            <li>Satu hari atau beberapa hari.</li><li>Setengah hari.</li><li>Perhitungan durasi berdasarkan jadwal kerja.</li><li>Validasi kecukupan saldo.</li><li>Catatan dan lampiran opsional.</li>\n          </ul></div>\n          <div><h4>Cuti Khusus</h4><ul class=\"request-rules\">\n            <li>Pemilihan jenis cuti.</li><li>Durasi sesuai kebijakan.</li><li>Alasan dan lampiran pendukung.</li><li>Tanpa validasi saldo.</li><li>Pengajuan backdate untuk jenis cuti tertentu.</li>\n          </ul></div>\n        </div>\n        <p>Backdate mengikuti ketentuan bawaan jenis Cuti Khusus yang relevan, bukan pengaturan custom perusahaan.</p>\n      </div>\n      <div class=\"setup-capability\">\n        <h3>3. Monitoring dan Pembatalan Pengajuan</h3>\n        <p>Karyawan dapat melihat status, riwayat, alasan penolakan, serta membatalkan pengajuan yang belum disetujui.</p>\n      </div>\n    </section>\n    <section class=\"concept-scope setup-future\" aria-labelledby=\"request-future\">\n      <h2 id=\"request-future\" class=\"concept-section-label\">C. Future Scope</h2>\n      <ul><li>Utang saldo cuti (penggunaan cuti melebihi saldo yang tersedia).</li></ul>\n    </section>\n  </div>\n</section>",
+  "layout": "story",
+  "partial": false
  },
  {
   "id": "leave-request-management",
