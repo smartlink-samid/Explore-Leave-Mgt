@@ -136,18 +136,21 @@ a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px
 :fullscreen { background: var(--canvas); }
 
 /* Cover — the only intentionally oversized type treatment */
-.cover { justify-content: space-between; gap: var(--sp-7); padding: var(--sp-8) var(--gutter); background: var(--purple-deep); color: #fff; }
+.cover { justify-content: space-between; gap: var(--sp-7); padding: var(--sp-8) var(--gutter); background: var(--paper); color: var(--ink); }
 .cover-content { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: center; gap: var(--sp-8); flex: 1; width: 100%; max-width: var(--content); margin-inline: auto; }
 .cover-copy { min-width: 0; }
 .cover h1 { font-size: var(--type-cover); line-height: 1.1; letter-spacing: -.045em; overflow-wrap: normal; }
-.cover h1 span { display: block; color: #e5d3ff; }
+.cover h1 span { display: block; color: var(--accent); }
 .cover-rule { width: 44px; height: 4px; background: #efa96d; margin-bottom: var(--sp-5); }
 .cover-art { display: block; width: 100%; height: auto; max-width: 380px; justify-self: center; }
+.cover-art > circle:first-child { fill: var(--lavender); opacity: 1; }
+.cover-art > circle:nth-child(2) { stroke: #d8c9e9; opacity: .7; }
+.cover-art > g > rect:first-child { fill: #cbb1ec; opacity: .25; }
 .roadmap { width: 100%; max-width: var(--content); margin-inline: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-6); }
-.roadmap button { border: 0; border-top: 1px solid #ffffff40; background: transparent; color: white; text-align: left; padding: var(--sp-4) 0 0; font-size: var(--type-sub); font-weight: 600; }
-.roadmap small { display: block; color: #e5d3ff; margin-bottom: var(--sp-2); }
-.roadmap button:hover { color: #ffd4a7; border-color: #efa96d; }
-.roadmap button:focus-visible { outline-color: #efa96d; }
+.roadmap button { border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--ink); text-align: left; padding: var(--sp-4) 0 0; font-size: var(--type-sub); font-weight: 600; }
+.roadmap small { display: block; color: var(--muted); margin-bottom: var(--sp-2); }
+.roadmap button:hover { color: var(--accent); border-color: var(--accent); }
+.roadmap button:focus-visible { outline-color: var(--accent); }
 
 /* Shared content canvas and section rhythm */
 .slide.story { display: block; padding: 0; }
