@@ -449,6 +449,67 @@ a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px
   .phase-divider { background: #fff; color: var(--ink); }
   .phase-art { max-width: 220px; }
 }
+
+/* Phase questions and product journey */
+.phase-copy { min-width: 0; }
+.phase-copy .phase-question {
+  max-width: 38ch;
+  margin-top: var(--sp-5);
+  color: #f0e5ff;
+  font-size: var(--type-section);
+  line-height: 1.45;
+  font-weight: 450;
+}
+.direction-foundation { grid-column: 1 / -1; }
+.direction-journey { border-top: 1px solid var(--line); padding-top: var(--sp-5); }
+.story .journey-flow {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--sp-5);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  align-items: stretch;
+}
+.story .journey-flow li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  min-width: 0;
+  min-height: 154px;
+  padding: var(--sp-4);
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--canvas);
+}
+.journey-number { font-size: var(--type-meta); color: var(--accent); font-weight: var(--weight-sub); font-variant-numeric: tabular-nums; }
+.journey-flow h3 { font-size: var(--type-body); line-height: 1.35; font-weight: var(--weight-sub); }
+.journey-actor { font-size: var(--type-meta); color: var(--muted); line-height: 1.45; margin-top: auto; padding-top: var(--sp-2); border-top: 1px solid var(--line); }
+.journey-flow li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 7px);
+  width: 8px;
+  height: 8px;
+  border-top: 1.5px solid #aaa1b1;
+  border-right: 1.5px solid #aaa1b1;
+  transform: translateY(-50%) rotate(45deg);
+}
+@media (max-width: 1100px) {
+  .story .journey-flow { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .journey-flow li:nth-child(3)::after { display: none; }
+}
+@media (max-width: 760px) {
+  .phase-copy .phase-question { font-size: var(--type-sub); margin-top: var(--sp-4); }
+  .story .journey-flow { grid-template-columns: 1fr; gap: var(--sp-4); }
+  .story .journey-flow li { min-height: 0; display: grid; grid-template-columns: auto minmax(0,1fr); align-items: baseline; column-gap: var(--sp-3); }
+  .journey-actor { grid-column: 2; padding-top: 0; border-top: 0; }
+  .journey-flow li:not(:last-child)::after { display: block; top: calc(100% + 4px); left: 50%; transform: translateX(-50%) rotate(135deg); }
+}
+@media print { .phase-copy .phase-question { color: var(--muted); } .story .journey-flow { grid-template-columns: repeat(3, minmax(0, 1fr)); } .journey-flow li:nth-child(3)::after { display: none; } }
 </style>
 </head>
 <body>
@@ -482,7 +543,7 @@ const chapters=[
   "phase": 0,
   "title": "Understanding",
   "layout": "divider",
-  "content": "<div class=\"phase-layout\"><h1>Understanding</h1><svg class=\"phase-art\" viewBox=\"0 0 440 370\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\">\n<circle cx=\"220\" cy=\"185\" r=\"163\" fill=\"#fff\" opacity=\".055\"/><circle cx=\"220\" cy=\"185\" r=\"140\" fill=\"none\" stroke=\"#fff\" opacity=\".12\"/>\n<g transform=\"rotate(-7 187 174)\">\n<rect x=\"83\" y=\"47\" width=\"210\" height=\"250\" rx=\"16\" fill=\"#2d1254\" opacity=\".3\" transform=\"translate(10 12)\"/>\n<rect x=\"83\" y=\"47\" width=\"210\" height=\"250\" rx=\"16\" fill=\"#f9f5ff\"/>\n<rect x=\"139\" y=\"33\" width=\"98\" height=\"31\" rx=\"10\" fill=\"#cbb1ec\"/>\n<g fill=\"none\" stroke=\"#8c61c7\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"108\" y=\"93\" width=\"22\" height=\"22\" rx=\"4\"/><path d=\"m113 104 5 5 8-10\"/><rect x=\"108\" y=\"141\" width=\"22\" height=\"22\" rx=\"4\"/><path d=\"m113 152 5 5 8-10\"/><rect x=\"108\" y=\"189\" width=\"22\" height=\"22\" rx=\"4\"/><rect x=\"108\" y=\"237\" width=\"22\" height=\"22\" rx=\"4\"/></g>\n<g stroke=\"#d8c9e9\" stroke-width=\"7\" stroke-linecap=\"round\"><path d=\"M145 100h110m-110 12h74m-74 36h110m-110 12h81m-81 36h110m-110 12h72m-72 36h110m-110 12h86\"/></g>\n</g>\n<g transform=\"translate(271 224) rotate(-28)\"><circle cx=\"0\" cy=\"0\" r=\"65\" fill=\"#2d1254\" opacity=\".22\" transform=\"translate(7 8)\"/><circle r=\"61\" fill=\"#eee2ff\" stroke=\"#b996e4\" stroke-width=\"11\"/><circle r=\"45\" fill=\"#fff\" opacity=\".35\"/><path d=\"M0 62v69\" stroke=\"#f0a766\" stroke-width=\"22\" stroke-linecap=\"round\"/><path d=\"M-20-23a30 30 0 0 1 30-6\" fill=\"none\" stroke=\"#fff\" stroke-width=\"6\" stroke-linecap=\"round\"/></g>\n</svg></div>"
+  "content": "<div class=\"phase-layout\"><div class=\"phase-copy\"><h1>Understanding</h1><p class=\"phase-question\">Apa konteks bisnis, jenis cuti, dan aturan yang perlu dipahami sebelum merancang modul leave?</p></div><svg class=\"phase-art\" viewBox=\"0 0 440 370\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\">\n<circle cx=\"220\" cy=\"185\" r=\"163\" fill=\"#fff\" opacity=\".055\"/><circle cx=\"220\" cy=\"185\" r=\"140\" fill=\"none\" stroke=\"#fff\" opacity=\".12\"/>\n<g transform=\"rotate(-7 187 174)\">\n<rect x=\"83\" y=\"47\" width=\"210\" height=\"250\" rx=\"16\" fill=\"#2d1254\" opacity=\".3\" transform=\"translate(10 12)\"/>\n<rect x=\"83\" y=\"47\" width=\"210\" height=\"250\" rx=\"16\" fill=\"#f9f5ff\"/>\n<rect x=\"139\" y=\"33\" width=\"98\" height=\"31\" rx=\"10\" fill=\"#cbb1ec\"/>\n<g fill=\"none\" stroke=\"#8c61c7\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"108\" y=\"93\" width=\"22\" height=\"22\" rx=\"4\"/><path d=\"m113 104 5 5 8-10\"/><rect x=\"108\" y=\"141\" width=\"22\" height=\"22\" rx=\"4\"/><path d=\"m113 152 5 5 8-10\"/><rect x=\"108\" y=\"189\" width=\"22\" height=\"22\" rx=\"4\"/><rect x=\"108\" y=\"237\" width=\"22\" height=\"22\" rx=\"4\"/></g>\n<g stroke=\"#d8c9e9\" stroke-width=\"7\" stroke-linecap=\"round\"><path d=\"M145 100h110m-110 12h74m-74 36h110m-110 12h81m-81 36h110m-110 12h72m-72 36h110m-110 12h86\"/></g>\n</g>\n<g transform=\"translate(271 224) rotate(-28)\"><circle cx=\"0\" cy=\"0\" r=\"65\" fill=\"#2d1254\" opacity=\".22\" transform=\"translate(7 8)\"/><circle r=\"61\" fill=\"#eee2ff\" stroke=\"#b996e4\" stroke-width=\"11\"/><circle r=\"45\" fill=\"#fff\" opacity=\".35\"/><path d=\"M0 62v69\" stroke=\"#f0a766\" stroke-width=\"22\" stroke-linecap=\"round\"/><path d=\"M-20-23a30 30 0 0 1 30-6\" fill=\"none\" stroke=\"#fff\" stroke-width=\"6\" stroke-linecap=\"round\"/></g>\n</svg></div>"
  },
  {
   "id": "01",
@@ -517,7 +578,7 @@ const chapters=[
   "phase": 1,
   "title": "Mechanism",
   "layout": "divider",
-  "content": "<div class=\"phase-layout\"><h1>Mechanism</h1><svg class=\"phase-art\" viewBox=\"0 0 440 370\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\">\n<circle cx=\"220\" cy=\"185\" r=\"163\" fill=\"#fff\" opacity=\".055\"/><circle cx=\"220\" cy=\"185\" r=\"140\" fill=\"none\" stroke=\"#fff\" opacity=\".12\"/>\n<g fill=\"none\" stroke=\"#d3b9f3\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M220 108v30M220 138H112v40m108-40h108v40\"/><path d=\"m106 170 6 8 6-8m204 0 6 8 6-8M112 249v33h216v-33M220 282v20\"/><path d=\"m214 294 6 8 6-8\"/></g>\n<g fill=\"#2d1254\" opacity=\".25\" transform=\"translate(6 8)\"><rect x=\"159\" y=\"37\" width=\"122\" height=\"71\" rx=\"13\"/><rect x=\"48\" y=\"178\" width=\"128\" height=\"72\" rx=\"13\"/><rect x=\"264\" y=\"178\" width=\"128\" height=\"72\" rx=\"13\"/><rect x=\"159\" y=\"302\" width=\"122\" height=\"48\" rx=\"13\"/></g>\n<g fill=\"#f9f5ff\"><rect x=\"159\" y=\"37\" width=\"122\" height=\"71\" rx=\"13\"/><rect x=\"48\" y=\"178\" width=\"128\" height=\"72\" rx=\"13\"/><rect x=\"264\" y=\"178\" width=\"128\" height=\"72\" rx=\"13\"/></g>\n<g fill=\"none\" stroke=\"#8c61c7\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"203\" y=\"54\" width=\"34\" height=\"37\" rx=\"5\"/><path d=\"M203 66h34m-25-16v9m16-9v9m-17 15h6m6 0h6m-18 8h6\"/><circle cx=\"112\" cy=\"214\" r=\"17\"/><path d=\"M112 203v11l7 4\"/><path d=\"M311 214l10 10 20-23\" stroke-width=\"5\"/></g>\n<rect x=\"159\" y=\"302\" width=\"122\" height=\"48\" rx=\"13\" fill=\"#f0a766\"/><path d=\"m209 325 8 8 15-16\" stroke=\"#512a83\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n</svg></div>"
+  "content": "<div class=\"phase-layout\"><div class=\"phase-copy\"><h1>Mechanism</h1><p class=\"phase-question\">Bagaimana hak cuti diberikan, digunakan, dan dikelola sepanjang siklusnya?</p></div><svg class=\"phase-art\" viewBox=\"0 0 440 370\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\">\n<circle cx=\"220\" cy=\"185\" r=\"163\" fill=\"#fff\" opacity=\".055\"/><circle cx=\"220\" cy=\"185\" r=\"140\" fill=\"none\" stroke=\"#fff\" opacity=\".12\"/>\n<g fill=\"none\" stroke=\"#d3b9f3\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M220 108v30M220 138H112v40m108-40h108v40\"/><path d=\"m106 170 6 8 6-8m204 0 6 8 6-8M112 249v33h216v-33M220 282v20\"/><path d=\"m214 294 6 8 6-8\"/></g>\n<g fill=\"#2d1254\" opacity=\".25\" transform=\"translate(6 8)\"><rect x=\"159\" y=\"37\" width=\"122\" height=\"71\" rx=\"13\"/><rect x=\"48\" y=\"178\" width=\"128\" height=\"72\" rx=\"13\"/><rect x=\"264\" y=\"178\" width=\"128\" height=\"72\" rx=\"13\"/><rect x=\"159\" y=\"302\" width=\"122\" height=\"48\" rx=\"13\"/></g>\n<g fill=\"#f9f5ff\"><rect x=\"159\" y=\"37\" width=\"122\" height=\"71\" rx=\"13\"/><rect x=\"48\" y=\"178\" width=\"128\" height=\"72\" rx=\"13\"/><rect x=\"264\" y=\"178\" width=\"128\" height=\"72\" rx=\"13\"/></g>\n<g fill=\"none\" stroke=\"#8c61c7\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"203\" y=\"54\" width=\"34\" height=\"37\" rx=\"5\"/><path d=\"M203 66h34m-25-16v9m16-9v9m-17 15h6m6 0h6m-18 8h6\"/><circle cx=\"112\" cy=\"214\" r=\"17\"/><path d=\"M112 203v11l7 4\"/><path d=\"M311 214l10 10 20-23\" stroke-width=\"5\"/></g>\n<rect x=\"159\" y=\"302\" width=\"122\" height=\"48\" rx=\"13\" fill=\"#f0a766\"/><path d=\"m209 325 8 8 15-16\" stroke=\"#512a83\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n</svg></div>"
  },
  {
   "id": "03",
@@ -544,7 +605,7 @@ const chapters=[
   "phase": 2,
   "title": "Product Concept",
   "layout": "divider",
-  "content": "<div class=\"phase-layout\"><h1>Product Concept</h1><svg class=\"phase-art\" viewBox=\"0 0 440 370\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\">\n<circle cx=\"220\" cy=\"185\" r=\"163\" fill=\"#fff\" opacity=\".055\"/><circle cx=\"220\" cy=\"185\" r=\"140\" fill=\"none\" stroke=\"#fff\" opacity=\".12\"/>\n<g transform=\"rotate(-5 220 170)\"><rect x=\"48\" y=\"57\" width=\"338\" height=\"244\" rx=\"17\" fill=\"#2d1254\" opacity=\".3\" transform=\"translate(9 12)\"/><rect x=\"48\" y=\"57\" width=\"338\" height=\"244\" rx=\"17\" fill=\"#f9f5ff\"/><path d=\"M48 100h338\" stroke=\"#e2d5ef\" stroke-width=\"2\"/>\n<g fill=\"#cbb1ec\"><circle cx=\"67\" cy=\"79\" r=\"4\"/><circle cx=\"81\" cy=\"79\" r=\"4\"/><circle cx=\"95\" cy=\"79\" r=\"4\"/></g>\n<rect x=\"63\" y=\"115\" width=\"72\" height=\"170\" rx=\"8\" fill=\"#eee5f8\"/>\n<g stroke=\"#b99ed9\" stroke-width=\"5\" stroke-linecap=\"round\"><path d=\"M76 134h42m-42 24h34m-34 24h41m-41 24h28\"/></g>\n<g fill=\"#e7daf4\"><rect x=\"150\" y=\"115\" width=\"106\" height=\"73\" rx=\"8\"/><rect x=\"266\" y=\"115\" width=\"105\" height=\"73\" rx=\"8\"/><rect x=\"150\" y=\"200\" width=\"221\" height=\"85\" rx=\"8\"/></g>\n<g fill=\"none\" stroke=\"#8c61c7\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"163\" y=\"128\" width=\"29\" height=\"30\" rx=\"4\"/><path d=\"M163 137h29m-22-12v8m15-8v8\"/><path d=\"M279 145h10l8-11 8 19 10-10h18\"/><path d=\"M163 220h55m-55 17h80m-80 17h65\"/></g><g fill=\"#b69adf\"><rect x=\"266\" y=\"245\" width=\"18\" height=\"26\" rx=\"3\"/><rect x=\"292\" y=\"231\" width=\"18\" height=\"40\" rx=\"3\"/><rect x=\"318\" y=\"215\" width=\"18\" height=\"56\" rx=\"3\"/><rect x=\"344\" y=\"225\" width=\"15\" height=\"46\" rx=\"3\"/></g></g>\n<g transform=\"translate(301 242) rotate(8 47 47)\"><rect x=\"0\" y=\"0\" width=\"94\" height=\"94\" rx=\"16\" fill=\"#2d1254\" opacity=\".24\" transform=\"translate(5 7)\"/><rect width=\"94\" height=\"94\" rx=\"16\" fill=\"#f0a766\"/><path d=\"M27 47l14 14 27-29\" stroke=\"#512a83\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g>\n</svg></div>"
+  "content": "<div class=\"phase-layout\"><div class=\"phase-copy\"><h1>Product Concept</h1><p class=\"phase-question\">Bagaimana sistem mendukung proses pengelolaan cuti dari setup hingga dampaknya ke operasional?</p></div><svg class=\"phase-art\" viewBox=\"0 0 440 370\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\">\n<circle cx=\"220\" cy=\"185\" r=\"163\" fill=\"#fff\" opacity=\".055\"/><circle cx=\"220\" cy=\"185\" r=\"140\" fill=\"none\" stroke=\"#fff\" opacity=\".12\"/>\n<g transform=\"rotate(-5 220 170)\"><rect x=\"48\" y=\"57\" width=\"338\" height=\"244\" rx=\"17\" fill=\"#2d1254\" opacity=\".3\" transform=\"translate(9 12)\"/><rect x=\"48\" y=\"57\" width=\"338\" height=\"244\" rx=\"17\" fill=\"#f9f5ff\"/><path d=\"M48 100h338\" stroke=\"#e2d5ef\" stroke-width=\"2\"/>\n<g fill=\"#cbb1ec\"><circle cx=\"67\" cy=\"79\" r=\"4\"/><circle cx=\"81\" cy=\"79\" r=\"4\"/><circle cx=\"95\" cy=\"79\" r=\"4\"/></g>\n<rect x=\"63\" y=\"115\" width=\"72\" height=\"170\" rx=\"8\" fill=\"#eee5f8\"/>\n<g stroke=\"#b99ed9\" stroke-width=\"5\" stroke-linecap=\"round\"><path d=\"M76 134h42m-42 24h34m-34 24h41m-41 24h28\"/></g>\n<g fill=\"#e7daf4\"><rect x=\"150\" y=\"115\" width=\"106\" height=\"73\" rx=\"8\"/><rect x=\"266\" y=\"115\" width=\"105\" height=\"73\" rx=\"8\"/><rect x=\"150\" y=\"200\" width=\"221\" height=\"85\" rx=\"8\"/></g>\n<g fill=\"none\" stroke=\"#8c61c7\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"163\" y=\"128\" width=\"29\" height=\"30\" rx=\"4\"/><path d=\"M163 137h29m-22-12v8m15-8v8\"/><path d=\"M279 145h10l8-11 8 19 10-10h18\"/><path d=\"M163 220h55m-55 17h80m-80 17h65\"/></g><g fill=\"#b69adf\"><rect x=\"266\" y=\"245\" width=\"18\" height=\"26\" rx=\"3\"/><rect x=\"292\" y=\"231\" width=\"18\" height=\"40\" rx=\"3\"/><rect x=\"318\" y=\"215\" width=\"18\" height=\"56\" rx=\"3\"/><rect x=\"344\" y=\"225\" width=\"15\" height=\"46\" rx=\"3\"/></g></g>\n<g transform=\"translate(301 242) rotate(8 47 47)\"><rect x=\"0\" y=\"0\" width=\"94\" height=\"94\" rx=\"16\" fill=\"#2d1254\" opacity=\".24\" transform=\"translate(5 7)\"/><rect width=\"94\" height=\"94\" rx=\"16\" fill=\"#f0a766\"/><path d=\"M27 47l14 14 27-29\" stroke=\"#512a83\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g>\n</svg></div>"
  },
  {
   "id": "product-direction",
@@ -552,7 +613,7 @@ const chapters=[
   "phase": 2,
   "title": "Product Direction",
   "focus": "Tujuan produk dan prioritas scope MVP.",
-  "content": "<section class=\"story-section direction-section\" aria-label=\"Product Direction\">\n  <div class=\"story-inner direction-inner\">\n    <section class=\"direction-goal\" aria-labelledby=\"direction-goal\">\n      <h2 id=\"direction-goal\">Product Goal</h2>\n      <p>Memudahkan perusahaan mengelola hak dan penggunaan cuti karyawan sesuai regulasi dan kebijakan perusahaan, sekaligus menjaga kelancaran operasional outlet.</p>\n    </section>\n    <section class=\"direction-priorities\" aria-labelledby=\"direction-priorities\">\n      <h2 id=\"direction-priorities\">Product Priorities</h2>\n      <div class=\"direction-grid\">\n        <div class=\"direction-priority\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 22s7-3.6 7-10V5l-7-3-7 3v7c0 6.4 7 10 7 10Z M9 12l2 2 4-4\"/></svg><h3>Pemenuhan Hak Cuti</h3><p>Mengakomodasi hak wajib karyawan.</p></div>\n        <div class=\"direction-priority\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 7h16M4 17h16M8 4v6M16 14v6\"/></svg><h3>Otomatisasi Administrasi</h3><p>Mengurangi pekerjaan manual.</p></div>\n        <div class=\"direction-priority\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z M11 18h2\"/></svg><h3>Employee Self-Service</h3><p>Pengelolaan cuti secara mandiri.</p></div>\n        <div class=\"direction-priority\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 5h16M4 12h16M4 19h16M8 3v4M16 10v4M10 17v4\"/></svg><h3>Kesederhanaan Pengaturan</h3><p>Fokus pada kebijakan yang umum.</p></div>\n      </div>\n    </section>\n  </div>\n</section>",
+  "content": "<section class=\"story-section direction-section\" aria-label=\"Product Direction\">\n  <div class=\"story-inner direction-inner\">\n    <section class=\"direction-goal\" aria-labelledby=\"direction-goal\">\n      <h2 id=\"direction-goal\">Product Goal</h2>\n      <p>Memudahkan perusahaan mengelola hak dan penggunaan cuti karyawan sesuai regulasi dan kebijakan perusahaan, sekaligus menjaga kelancaran operasional outlet.</p>\n    </section>\n    <section class=\"direction-priorities\" aria-labelledby=\"direction-priorities\">\n      <h2 id=\"direction-priorities\">Product Priorities</h2>\n      <div class=\"direction-grid\">\n        <div class=\"direction-priority\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 22s7-3.6 7-10V5l-7-3-7 3v7c0 6.4 7 10 7 10Z M9 12l2 2 4-4\"/></svg><h3>Pemenuhan Hak Cuti</h3><p>Mengakomodasi hak wajib karyawan.</p></div>\n        <div class=\"direction-priority\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 7h16M4 17h16M8 4v6M16 14v6\"/></svg><h3>Otomatisasi Administrasi</h3><p>Mengurangi pekerjaan manual.</p></div>\n        <div class=\"direction-priority\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z M11 18h2\"/></svg><h3>Employee Self-Service</h3><p>Pengelolaan cuti secara mandiri.</p></div>\n        <div class=\"direction-priority\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 5h16M4 12h16M4 19h16M8 3v4M16 10v4M10 17v4\"/></svg><h3>Kesederhanaan Pengaturan</h3><p>Fokus pada kebijakan yang umum.</p></div>\n        <div class=\"direction-priority direction-foundation\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"8\" height=\"8\" rx=\"1.5\"/><rect x=\"13\" y=\"3\" width=\"8\" height=\"8\" rx=\"1.5\"/><rect x=\"3\" y=\"13\" width=\"8\" height=\"8\" rx=\"1.5\"/><rect x=\"13\" y=\"13\" width=\"8\" height=\"8\" rx=\"1.5\"/></svg><h3>Fondasi HRIS</h3><p>Membangun fondasi modul Leave untuk HRIS, dengan implementasi awal pada GroApp Beauty.</p></div>\n      </div>\n    </section>\n    <section class=\"direction-journey\" aria-labelledby=\"direction-journey\">\n      <h2 id=\"direction-journey\">User Journey</h2>\n      <ol class=\"journey-flow\">\n        <li><span class=\"journey-number\">01</span><h3>Setup Awal</h3><span class=\"journey-actor\">Pengelola</span></li>\n        <li><span class=\"journey-number\">02</span><h3>Penerbitan Saldo Cuti Tahunan</h3><span class=\"journey-actor\">Sistem</span></li>\n        <li><span class=\"journey-number\">03</span><h3>Pengelolaan Saldo Cuti Tahunan</h3><span class=\"journey-actor\">Pengelola</span></li>\n        <li><span class=\"journey-number\">04</span><h3>Pengajuan Cuti</h3><span class=\"journey-actor\">Karyawan</span></li>\n        <li><span class=\"journey-number\">05</span><h3>Pengelolaan Pengajuan</h3><span class=\"journey-actor\">Atasan dan Pengelola</span></li>\n        <li><span class=\"journey-number\">06</span><h3>Dampak ke Operasional</h3><span class=\"journey-actor\">Sistem · Otomatis</span></li>\n      </ol>\n    </section>\n  </div>\n</section>",
   "layout": "story",
   "partial": false
  },
